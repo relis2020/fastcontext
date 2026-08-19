@@ -1,0 +1,114 @@
+id: load
+message: load
+severity: info
+language: verilog
+rule:
+  pattern: $$A
+  regex: memmux
+  any:
+    - kind: simple_identifier
+      inside:
+        any:
+          - kind: list_of_port_declarations
+          - kind: input_declaration
+          - kind: output_declaration
+        stopBy: end
+    - kind: expression
+      inside:
+        kind: net_assignment
+    - kind: expression
+      inside:
+        kind: statement_item
+        stopBy: end
+        inside:
+          kind: conditional_statement
+          stopBy: end
+          inside:
+            kind: case_item
+            stopBy: end
+            inside:
+              kind: case_statement
+              stopBy: end
+    - kind: expression
+      inside:
+        kind: conditional_statement
+        stopBy: end
+        inside:
+          kind: case_item
+          stopBy: end
+          inside:
+            kind: case_statement
+            stopBy: end
+    - kind: expression
+      inside:
+        kind: statement_item
+        stopBy: end
+        inside:
+          kind: conditional_statement
+          stopBy: end
+    - kind: expression
+      inside:
+        kind: conditional_statement
+        stopBy: end
+    - kind: expression
+      inside:
+        kind: statement_item
+        stopBy: end
+        inside:
+          kind: conditional_statement
+          stopBy: end
+          inside:
+            kind: case_item
+            stopBy: end
+            inside:
+              kind: case_statement
+              stopBy: end
+    - kind: expression
+      inside:
+        kind: conditional_statement
+        stopBy: end
+        inside:
+          kind: case_item
+          stopBy: end
+          inside:
+            kind: case_statement
+            stopBy: end
+    - kind: expression
+      inside:
+        kind: conditional_statement
+        stopBy: end
+        inside:
+          kind: case_item
+          stopBy: end
+          inside:
+            kind: case_statement
+            stopBy: end
+    - kind: expression
+      inside:
+        kind: case_item
+        stopBy: end
+        inside:
+          kind: case_statement
+          stopBy: end
+    - kind: expression
+      inside:
+        any:
+          - kind: named_port_connection
+          - kind: ordered_port_connection
+        stopBy: end
+        inside:
+          kind: module_instantiation
+          stopBy: end
+    - kind: simple_identifier
+      inside:
+        any:
+          - kind: named_port_connection
+          - kind: ordered_port_connection
+        field: port_name
+        stopBy: end
+        inside:
+          kind: module_instantiation
+          stopBy: end
+    - kind: simple_identifier
+      inside:
+        kind: module_instantiation
